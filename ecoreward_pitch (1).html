@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoReward – Smart Waste Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #0d3d2b;
+    --green-mid: #1a6644;
+    --green-bright: #2db87a;
+    --green-light: #7eeac4;
+    --amber: #f5a623;
+    --amber-light: #fde68a;
+    --cream: #f7f3ed;
+    --white: #ffffff;
+    --ink: #0d1a14;
+    --muted: #5c7a6a;
+    --card-bg: #ffffff;
+    --section-alt: #f0faf5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--green-deep);
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(45,184,122,.25) 0%, transparent 70%);
+    top: -200px; right: -200px;
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(245,166,35,.12) 0%, transparent 70%);
+    bottom: -150px; left: -150px;
+    border-radius: 50%;
+  }
+
+  .hero-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    position: relative; z-index: 2;
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    font-weight: 600;
+    letter-spacing: -.5px;
+  }
+  .logo span { color: var(--green-bright); }
+
+  .badge {
+    background: rgba(45,184,122,.2);
+    border: 1px solid var(--green-bright);
+    color: var(--green-light);
+    padding: .4rem 1rem;
+    border-radius: 100px;
+    font-size: .8rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+
+  .hero-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative; z-index: 2;
+  }
+
+  .hero-tag {
+    color: var(--green-bright);
+    font-size: .85rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    max-width: 900px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--green-light);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,.65);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--green-bright);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: .8rem;
+    color: rgba(255,255,255,.5);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-top: .3rem;
+  }
+
+  .hero-footer {
+    text-align: center;
+    padding: 2rem;
+    color: rgba(255,255,255,.3);
+    font-size: .85rem;
+    position: relative; z-index: 2;
+  }
+
+  /* ── SECTION LAYOUT ── */
+  section {
+    padding: 5rem 4rem;
+  }
+  @media(max-width:768px) { section { padding: 3rem 1.5rem; } }
+
+  .section-label {
+    font-size: .75rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    font-weight: 600;
+    margin-bottom: .75rem;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--green-deep);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.75;
+    font-size: 1rem;
+  }
+
+  /* ── PROBLEM ── */
+  .problem-section {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  @media(max-width:768px) { .problem-section { grid-template-columns: 1fr; } }
+
+  .problem-cards {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .problem-card {
+    background: var(--cream);
+    border-left: 4px solid var(--amber);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 12px 12px 0;
+  }
+  .problem-card h4 {
+    font-weight: 600;
+    font-size: .95rem;
+    margin-bottom: .3rem;
+    color: var(--ink);
+  }
+  .problem-card p {
+    font-size: .875rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-section {
+    background: var(--green-deep);
+    color: white;
+  }
+  .how-section .section-title { color: var(--white); }
+  .how-section .section-label { color: var(--green-bright); }
+  .how-section .section-desc { color: rgba(255,255,255,.6); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .step {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    position: relative;
+    transition: transform .2s;
+  }
+  .step:hover { transform: translateY(-4px); }
+
+  .step-num {
+    font-family: 'Fraunces', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(45,184,122,.25);
+    line-height: 1;
+    margin-bottom: .5rem;
+  }
+  .step-icon {
+    font-size: 1.75rem;
+    margin-bottom: .75rem;
+  }
+  .step h4 {
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: .5rem;
+  }
+  .step p {
+    font-size: .825rem;
+    color: rgba(255,255,255,.55);
+    line-height: 1.6;
+  }
+
+  /* ── TARGET USERS ── */
+  .users-section {
+    background: var(--cream);
+  }
+
+  .user-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  @media(max-width:768px) { .user-cards { grid-template-columns: 1fr; } }
+
+  .user-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem;
+    border-top: 5px solid var(--green-bright);
+    box-shadow: 0 4px 24px rgba(0,0,0,.05);
+  }
+  .user-card.b2g { border-top-color: var(--amber); }
+  .user-card.b2c { border-top-color: var(--green-light); }
+
+  .user-type {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: .3rem .8rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+    background: rgba(45,184,122,.12);
+    color: var(--green-mid);
+  }
+  .b2g .user-type { background: rgba(245,166,35,.15); color: #a06a00; }
+  .b2c .user-type { background: rgba(126,234,196,.25); color: #0d6644; }
+
+  .user-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: .75rem;
+  }
+  .user-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+  .user-card ul li {
+    font-size: .875rem;
+    color: var(--muted);
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    line-height: 1.5;
+  }
+  .user-card ul li::before {
+    content: '→';
+    color: var(--green-bright);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── BUSINESS MODEL ── */
+  .biz-section {
+    background: var(--white);
+  }
+
+  .biz-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+  @media(max-width:768px) { .biz-grid { grid-template-columns: 1fr; } }
+
+  .revenue-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.25rem;
+    border-radius: 14px;
+    margin-bottom: .75rem;
+    background: var(--section-alt);
+    transition: box-shadow .2s;
+  }
+  .revenue-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,.07); }
+
+  .rev-icon {
+    font-size: 1.5rem;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 10px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .revenue-item h4 {
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: .2rem;
+  }
+  .revenue-item p {
+    font-size: .825rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .pricing-table {
+    border: 1.5px solid #e2f0e8;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .pricing-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e2f0e8;
+    font-size: .875rem;
+  }
+  .pricing-row:last-child { border-bottom: none; }
+  .pricing-row:nth-child(even) { background: var(--section-alt); }
+  .pricing-row strong { color: var(--green-mid); font-weight: 600; }
+  .pricing-row span { color: var(--muted); }
+  .pricing-header {
+    background: var(--green-deep);
+    color: white;
+    font-weight: 600;
+    font-size: .8rem;
+    letter-spacing: .05em;
+  }
+
+  /* ── MVP ── */
+  .mvp-section {
+    background: linear-gradient(135deg, #0d3d2b 0%, #1a6644 100%);
+    color: white;
+  }
+  .mvp-section .section-title { color: white; }
+  .mvp-section .section-label { color: var(--green-bright); }
+
+  .mvp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+  @media(max-width:768px) { .mvp-grid { grid-template-columns: 1fr; } }
+
+  .mvp-phase {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+  .phase-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background: rgba(45,184,122,.2);
+    border: 1px solid rgba(45,184,122,.4);
+    color: var(--green-light);
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    padding: .3rem .8rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+  .mvp-phase h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .mvp-phase ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+  }
+  .mvp-phase ul li {
+    font-size: .85rem;
+    color: rgba(255,255,255,.65);
+    display: flex;
+    gap: .6rem;
+    line-height: 1.5;
+  }
+  .mvp-phase ul li::before {
+    content: '✓';
+    color: var(--green-bright);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .tech-stack {
+    background: rgba(255,255,255,.05);
+    border-radius: 16px;
+    padding: 1.75rem;
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .tech-stack h4 {
+    color: rgba(255,255,255,.6);
+    font-size: .75rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+  }
+  .tech-tag {
+    background: rgba(45,184,122,.15);
+    border: 1px solid rgba(45,184,122,.3);
+    color: var(--green-light);
+    font-size: .8rem;
+    padding: .35rem .85rem;
+    border-radius: 8px;
+    font-weight: 500;
+  }
+
+  /* ── BENEFITS ── */
+  .benefits-section {
+    background: var(--cream);
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  @media(max-width:768px) { .benefits-grid { grid-template-columns: 1fr; } }
+
+  .benefit-pillar {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 2px 16px rgba(0,0,0,.04);
+  }
+
+  .benefit-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .benefit-pillar h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    color: var(--green-deep);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  .benefit-pillar ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    text-align: left;
+  }
+  .benefit-pillar ul li {
+    font-size: .85rem;
+    color: var(--muted);
+    display: flex;
+    gap: .5rem;
+    line-height: 1.5;
+  }
+  .benefit-pillar ul li::before {
+    content: '🌿';
+    font-size: .8rem;
+    flex-shrink: 0;
+  }
+
+  /* ── FUTURE SCOPE ── */
+  .future-section {
+    background: var(--white);
+  }
+
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .roadmap-card {
+    border-radius: 16px;
+    padding: 1.75rem;
+    border: 1.5px solid #e0ede7;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .2s, transform .2s;
+  }
+  .roadmap-card:hover {
+    border-color: var(--green-bright);
+    transform: translateY(-4px);
+  }
+
+  .roadmap-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--green-bright);
+    border-radius: 4px 4px 0 0;
+  }
+  .roadmap-card:nth-child(2)::before { background: var(--amber); }
+  .roadmap-card:nth-child(3)::before { background: var(--green-light); }
+  .roadmap-card:nth-child(4)::before { background: #a78bfa; }
+
+  .roadmap-year {
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: .75rem;
+  }
+  .roadmap-card:nth-child(2) .roadmap-year { color: #a06a00; }
+  .roadmap-card:nth-child(3) .roadmap-year { color: #1a8a5a; }
+  .roadmap-card:nth-child(4) .roadmap-year { color: #7c5faa; }
+
+  .roadmap-card h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: .75rem;
+  }
+  .roadmap-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+  }
+  .roadmap-card ul li {
+    font-size: .82rem;
+    color: var(--muted);
+    display: flex;
+    gap: .4rem;
+    line-height: 1.5;
+  }
+  .roadmap-card ul li::before {
+    content: '›';
+    color: var(--green-bright);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── CLOSING CTA ── */
+  .cta-section {
+    background: var(--green-deep);
+    text-align: center;
+    padding: 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(45,184,122,.2) 0%, transparent 65%);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    border-radius: 50%;
+  }
+
+  .cta-section h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 900;
+    color: white;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .cta-section h2 em {
+    font-style: italic;
+    color: var(--green-light);
+  }
+  .cta-section p {
+    color: rgba(255,255,255,.6);
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    position: relative;
+  }
+  .cta-pills {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .pill {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    color: white;
+    padding: .75rem 1.75rem;
+    border-radius: 100px;
+    font-size: .9rem;
+    font-weight: 500;
+  }
+  .pill.primary {
+    background: var(--green-bright);
+    border-color: var(--green-bright);
+    color: var(--green-deep);
+    font-weight: 700;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--green-bright), transparent);
+    opacity: .3;
+    margin: 0;
+  }
+
+  .highlight {
+    color: var(--green-mid);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <nav class="hero-nav">
+    <div class="logo">Eco<span>Reward</span></div>
+    <div class="badge">Startup Pitch 2025</div>
+  </nav>
+
+  <div class="hero-body">
+    <p class="hero-tag">Smart Waste Management System</p>
+    <h1 class="hero-title">Turn Every<br><em>Waste Action</em><br>Into a Reward</h1>
+    <p class="hero-sub">India generates 62 million tonnes of waste annually. EcoReward incentivises responsible disposal — one tap, one bin, one coin at a time.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">62M</div>
+        <div class="stat-label">Tonnes waste/year in India</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">&lt;20%</div>
+        <div class="stat-label">Waste currently recycled</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Opportunity to disrupt</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-footer">EcoReward · Confidential Pitch Deck · 2025</div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem-section">
+  <div>
+    <p class="section-label">The Problem</p>
+    <h2 class="section-title">Waste Mismanagement is a National Crisis</h2>
+    <p class="section-desc">Public spaces are plagued by overflowing bins, unsegregated waste, and zero incentive for citizens to behave responsibly. The system fails everyone — from governments to neighbourhoods.</p>
+  </div>
+  <div class="problem-cards">
+    <div class="problem-card">
+      <h4>🗑️ No Incentive to Segregate</h4>
+      <p>Citizens have no tangible benefit for sorting plastic vs paper vs organic. Without reward, habits don't change.</p>
+    </div>
+    <div class="problem-card">
+      <h4>📊 Zero Visibility for Authorities</h4>
+      <p>Municipalities have no real-time data on bin fill levels, waste volume by category, or disposal patterns.</p>
+    </div>
+    <div class="problem-card">
+      <h4>♻️ Recycling Value Lost</h4>
+      <p>Mixed waste is unrecyclable. Recoverable materials worth crores are sent to landfills due to improper disposal.</p>
+    </div>
+    <div class="problem-card">
+      <h4>🏙️ Public Space Degradation</h4>
+      <p>Railway stations, metro hubs, and colleges suffer from littering, creating health hazards and poor civic aesthetics.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <p class="section-label">The Solution</p>
+  <h2 class="section-title">How EcoReward Works</h2>
+  <p class="section-desc">A frictionless 6-step cycle that turns responsible waste disposal into a rewarding digital habit — no app needed to start.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">📍</div>
+      <h4>Approach Smart Bin</h4>
+      <p>EcoReward bins are placed at high-footfall locations: metro stations, colleges, apartments, and public parks.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">📲</div>
+      <h4>Tap / Scan / Swipe</h4>
+      <p>User identifies via NFC tap (phone), RFID card, or QR code scan. No friction. Any method works.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">🪣</div>
+      <h4>Bin Opens Automatically</h4>
+      <p>The smart bin lid opens for the correct waste category. Sensors detect waste type for verification.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">🔍</div>
+      <h4>System Verifies Action</h4>
+      <p>Sensors confirm disposal: weight sensor + IR sensor validate that waste was actually deposited.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-icon">🪙</div>
+      <h4>Points Credited Instantly</h4>
+      <p>Reward coins appear in the user's wallet immediately. More coins for segregated/recyclable waste types.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">06</div>
+      <div class="step-icon">🎁</div>
+      <h4>Redeem Rewards</h4>
+      <p>1000 coins earned → 500 usable coins for metro discounts, coupons, grocery offers, or bill payments.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TARGET USERS -->
+<section class="users-section">
+  <p class="section-label">Who We Serve</p>
+  <h2 class="section-title">Three Powerful Market Segments</h2>
+  <p class="section-desc">EcoReward operates across business, government, and consumer channels, creating a multi-sided platform with strong network effects.</p>
+
+  <div class="user-cards">
+    <div class="user-card">
+      <div class="user-type">B2B</div>
+      <h3>Businesses &amp; Institutions</h3>
+      <ul>
+        <li>Colleges &amp; universities seeking sustainability credits</li>
+        <li>Residential apartment complexes (RWAs)</li>
+        <li>Corporate campuses with ESG targets</li>
+        <li>Shopping malls &amp; retail parks</li>
+        <li>Hospitality chains (hotels, airports)</li>
+      </ul>
+    </div>
+    <div class="user-card b2g">
+      <div class="user-type">B2G</div>
+      <h3>Government Bodies</h3>
+      <ul>
+        <li>Municipal corporations (BBMP, MCGM, etc.)</li>
+        <li>Metro rail authorities (DMRC, BMRC)</li>
+        <li>Indian Railways station upgrades</li>
+        <li>Smart City Mission deployments</li>
+        <li>State pollution control boards</li>
+      </ul>
+    </div>
+    <div class="user-card b2c">
+      <div class="user-type">B2C</div>
+      <h3>Citizens &amp; End Users</h3>
+      <ul>
+        <li>Daily metro &amp; train commuters</li>
+        <li>College students &amp; campus residents</li>
+        <li>Eco-conscious urban millennials</li>
+        <li>Apartment residents seeking benefits</li>
+        <li>Retail shoppers in malls</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS MODEL -->
+<section class="biz-section">
+  <p class="section-label">Business Model</p>
+  <h2 class="section-title">Multiple Revenue Streams,<br>One Circular Economy</h2>
+
+  <div class="biz-grid">
+    <div>
+      <div class="revenue-item">
+        <div class="rev-icon">🏢</div>
+        <div>
+          <h4>SaaS + Hardware Licensing</h4>
+          <p>Sell/lease smart bins to institutions. Monthly SaaS fee for dashboard, analytics, and reward management.</p>
+        </div>
+      </div>
+      <div class="revenue-item">
+        <div class="rev-icon">🏛️</div>
+        <div>
+          <h4>Government Contracts (B2G)</h4>
+          <p>Tender-based contracts with Smart City Mission, municipal bodies, and metro authorities for city-wide deployment.</p>
+        </div>
+      </div>
+      <div class="revenue-item">
+        <div class="rev-icon">📣</div>
+        <div>
+          <h4>Brand Advertising &amp; Sponsorships</h4>
+          <p>Brands sponsor reward points or advertise on bin screens. e.g., Swiggy sponsors 100-coin meal discount coupons.</p>
+        </div>
+      </div>
+      <div class="revenue-item">
+        <div class="rev-icon">♻️</div>
+        <div>
+          <h4>Recyclable Material Sales</h4>
+          <p>Aggregated, pre-sorted recyclables sold to waste recyclers and upcycling companies at premium prices.</p>
+        </div>
+      </div>
+      <div class="revenue-item">
+        <div class="rev-icon">📊</div>
+        <div>
+          <h4>Data Analytics Services</h4>
+          <p>Anonymised waste behaviour data sold to urban planners, sustainability researchers, and FMCG brands.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="pricing-table">
+        <div class="pricing-row pricing-header">
+          <span>Tier / Customer Type</span>
+          <strong>Est. Annual Value</strong>
+        </div>
+        <div class="pricing-row">
+          <span>Single College Deployment</span>
+          <strong>₹2–5L/year</strong>
+        </div>
+        <div class="pricing-row">
+          <span>Apartment Complex (RWA)</span>
+          <strong>₹1–3L/year</strong>
+        </div>
+        <div class="pricing-row">
+          <span>Metro Station (per station)</span>
+          <strong>₹5–12L/year</strong>
+        </div>
+        <div class="pricing-row">
+          <span>Municipal Corporation Contract</span>
+          <strong>₹50L–2Cr</strong>
+        </div>
+        <div class="pricing-row">
+          <span>Brand Sponsorship (per campaign)</span>
+          <strong>₹5–20L</strong>
+        </div>
+        <div class="pricing-row">
+          <span>Recyclable Material Revenue</span>
+          <strong>₹30–80/kg</strong>
+        </div>
+      </div>
+      <p style="font-size:.8rem; color: var(--muted); margin-top:1rem; line-height:1.6;">
+        <strong>Unit Economics:</strong> A single smart bin in a metro station processes ~200 disposals/day.
+        At ₹2/disposal in ad revenue + recyclable value, that is ₹1.46L/bin/year in passive revenue alone.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- MVP -->
+<section class="mvp-section">
+  <p class="section-label">Minimum Viable Product</p>
+  <h2 class="section-title" style="color:white">MVP Blueprint —<br>Build it in 90 Days</h2>
+
+  <div class="mvp-grid">
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <div class="mvp-phase">
+        <div class="phase-tag">Phase 1 · Month 1</div>
+        <h4>Hardware Prototype</h4>
+        <ul>
+          <li>Single-category smart bin (plastic only)</li>
+          <li>Raspberry Pi controller + weight sensor</li>
+          <li>QR code scanner (cheapest auth method)</li>
+          <li>Motorised lid with solenoid lock</li>
+          <li>LED status indicator (open/closed/full)</li>
+        </ul>
+      </div>
+      <div class="mvp-phase">
+        <div class="phase-tag">Phase 2 · Month 2</div>
+        <h4>App &amp; Backend</h4>
+        <ul>
+          <li>Basic Android/iOS app (React Native)</li>
+          <li>User wallet with coin balance display</li>
+          <li>QR code login + unique user ID generation</li>
+          <li>Cloud backend (Firebase) for real-time sync</li>
+          <li>Simple admin dashboard for bin monitoring</li>
+        </ul>
+      </div>
+      <div class="mvp-phase">
+        <div class="phase-tag">Phase 3 · Month 3</div>
+        <h4>Pilot &amp; Validate</h4>
+        <ul>
+          <li>Deploy 3–5 bins at a single college campus</li>
+          <li>Onboard 50–100 student pilot users</li>
+          <li>Tie up with 1 local brand for coupon rewards</li>
+          <li>Collect usage data and iterate on UX</li>
+          <li>Generate case study for B2G pitch</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <div class="tech-stack">
+        <h4>🔧 Hardware Stack</h4>
+        <div class="tech-tags">
+          <span class="tech-tag">Raspberry Pi 4</span>
+          <span class="tech-tag">Weight Sensor (HX711)</span>
+          <span class="tech-tag">IR Proximity Sensor</span>
+          <span class="tech-tag">NFC Reader (PN532)</span>
+          <span class="tech-tag">QR Scanner Module</span>
+          <span class="tech-tag">Solenoid Lock</span>
+          <span class="tech-tag">4G SIM Module</span>
+          <span class="tech-tag">Solar Panel (optional)</span>
+        </div>
+      </div>
+      <div class="tech-stack">
+        <h4>💻 Software Stack</h4>
+        <div class="tech-tags">
+          <span class="tech-tag">React Native (App)</span>
+          <span class="tech-tag">Node.js (API)</span>
+          <span class="tech-tag">Firebase (Realtime DB)</span>
+          <span class="tech-tag">Python (Bin firmware)</span>
+          <span class="tech-tag">MQTT Protocol</span>
+          <span class="tech-tag">Google Maps API</span>
+          <span class="tech-tag">Razorpay (Payouts)</span>
+        </div>
+      </div>
+      <div class="tech-stack">
+        <h4>💰 Estimated MVP Cost</h4>
+        <div style="display:grid; gap:.5rem; margin-top:.5rem;">
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;">
+            <span style="color:rgba(255,255,255,.6)">Hardware (5 bins)</span>
+            <span style="color:var(--green-light);font-weight:600">₹1.5 – 2.5L</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;">
+            <span style="color:rgba(255,255,255,.6)">Software Development</span>
+            <span style="color:var(--green-light);font-weight:600">₹1 – 1.5L</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;">
+            <span style="color:rgba(255,255,255,.6)">Operations &amp; Pilot</span>
+            <span style="color:var(--green-light);font-weight:600">₹50K – 1L</span>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,.15);padding-top:.5rem;display:flex;justify-content:space-between;font-size:.95rem;">
+            <span style="color:white;font-weight:600">Total MVP Budget</span>
+            <span style="color:var(--green-bright);font-weight:700">₹3 – 5 Lakhs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits-section">
+  <p class="section-label">Impact &amp; Benefits</p>
+  <h2 class="section-title">Good for People.<br>Good for Planet. Good for Business.</h2>
+
+  <div class="benefits-grid">
+    <div class="benefit-pillar">
+      <span class="benefit-icon">🌍</span>
+      <h3>Environmental Impact</h3>
+      <ul>
+        <li>Significant reduction in landfill waste volumes</li>
+        <li>Higher rate of clean, sorted recyclables recovered</li>
+        <li>Reduced littering in public spaces</li>
+        <li>Lower carbon footprint from waste transport</li>
+        <li>Cleaner urban neighbourhoods and waterbodies</li>
+        <li>Supports India's national plastic ban goals</li>
+      </ul>
+    </div>
+    <div class="benefit-pillar">
+      <span class="benefit-icon">🤝</span>
+      <h3>Social Impact</h3>
+      <ul>
+        <li>Behavioural shift towards responsible disposal</li>
+        <li>Real rewards that benefit lower-income commuters</li>
+        <li>Gamification creates waste-consciousness in youth</li>
+        <li>Cleaner campuses and metro stations for all</li>
+        <li>Empowers rag-pickers via formal waste economy</li>
+        <li>Community pride in cleaner shared spaces</li>
+      </ul>
+    </div>
+    <div class="benefit-pillar">
+      <span class="benefit-icon">💹</span>
+      <h3>Economic Impact</h3>
+      <ul>
+        <li>New revenue from recyclable material monetisation</li>
+        <li>Reduced municipal collection &amp; landfill costs</li>
+        <li>Brand loyalty for partner businesses via rewards</li>
+        <li>Job creation in bin maintenance &amp; waste logistics</li>
+        <li>Boosts India's circular economy sector</li>
+        <li>Scalable SaaS revenue with low marginal cost</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE SCOPE -->
+<section class="future-section">
+  <p class="section-label">Future Roadmap</p>
+  <h2 class="section-title">Where EcoReward Goes Next</h2>
+  <p class="section-desc">Starting with college campuses, scaling to cities, expanding to a national waste intelligence platform.</p>
+
+  <div class="roadmap">
+    <div class="roadmap-card">
+      <div class="roadmap-year">Phase 1 · 0–6 Months</div>
+      <h4>MVP &amp; Campus Pilot</h4>
+      <ul>
+        <li>3 college pilot deployments in Bengaluru</li>
+        <li>QR + basic app live</li>
+        <li>First brand coupon partner onboarded</li>
+        <li>500+ active users, data validation</li>
+      </ul>
+    </div>
+    <div class="roadmap-card">
+      <div class="roadmap-year">Phase 2 · 6–18 Months</div>
+      <h4>City Expansion</h4>
+      <ul>
+        <li>Metro station deployments (BMRC tender)</li>
+        <li>NFC + RFID integration complete</li>
+        <li>50+ bin network in Tier 1 city</li>
+        <li>Municipal corporation partnership signed</li>
+      </ul>
+    </div>
+    <div class="roadmap-card">
+      <div class="roadmap-year">Phase 3 · 18–36 Months</div>
+      <h4>Scale &amp; Diversify</h4>
+      <ul>
+        <li>Multi-city rollout: Bengaluru, Delhi, Mumbai</li>
+        <li>AI-powered waste type classification (CV)</li>
+        <li>Integration with UPI for coin cashouts</li>
+        <li>500+ bins, 1M+ registered users</li>
+      </ul>
+    </div>
+    <div class="roadmap-card">
+      <div class="roadmap-year">Phase 4 · 3–5 Years</div>
+      <h4>National Platform</h4>
+      <ul>
+        <li>India's largest citizen waste data network</li>
+        <li>B2G SaaS for 50+ municipalities</li>
+        <li>Carbon credit monetisation per bin</li>
+        <li>International expansion: SEA markets</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to Make<br><em>Waste Worthwhile?</em></h2>
+  <p>EcoReward is seeking seed funding and pilot partners. Join us in building India's first citizen-driven waste intelligence network.</p>
+  <div class="cta-pills">
+    <div class="pill primary">🌿 Partner With Us</div>
+    <div class="pill">📊 Request Deck</div>
+    <div class="pill">🤝 Pilot Programme</div>
+  </div>
+</section>
+
+</body>
+</html>
